@@ -13,20 +13,185 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   accordion: () => (/* binding */ accordion)
 /* harmony export */ });
 function accordion() {
-    document.querySelectorAll('.accordion__header').forEach(button => {
-        button.addEventListener('click', () => {
-            const parentItem = button.closest('.accordion__item');
-            const isActive = parentItem.classList.contains('_active');
+    document.querySelectorAll('.accordion').forEach(accordionContainer => {
+        const headers = accordionContainer.querySelectorAll('.accordion__header');
+        const items = accordionContainer.querySelectorAll('.accordion__item');
 
-            document.querySelectorAll('.accordion__item').forEach(item => {
-                item.classList.remove('_active');
+        headers.forEach(button => {
+            button.addEventListener('click', () => {
+                const parentItem = button.closest('.accordion__item');
+                if (!parentItem) return;
+
+                const isActive = parentItem.classList.contains('_active');
+
+                if (isActive) {
+                    parentItem.classList.remove('_active');
+                } else {
+                    parentItem.classList.add('_active');
+                }
             });
+        });
+    });
+}
 
-            if (!isActive) {
-                parentItem.classList.add('_active');
+
+/***/ }),
+
+/***/ "./src/scripts/components/checkupStagesColumns.js":
+/*!********************************************************!*\
+  !*** ./src/scripts/components/checkupStagesColumns.js ***!
+  \********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   checkupStagesColumns: () => (/* binding */ checkupStagesColumns)
+/* harmony export */ });
+let checkupStagesResizeBound = false;
+
+function checkupStagesColumns() {
+    const container = document.querySelector('.checkup-stages__content');
+    if (!container) return;
+
+    const BREAKPOINT = 992;
+
+    function update() {
+        const isDesktop = window.innerWidth >= BREAKPOINT;
+        const columns = container.querySelectorAll('.checkup-stages__column');
+
+        if (!isDesktop) {
+            if (columns.length) {
+                columns.forEach(col => {
+                    while (col.firstChild) {
+                        container.appendChild(col.firstChild);
+                    }
+                    col.remove();
+                });
+            }
+            return;
+        }
+
+        if (columns.length) return;
+
+        const cards = Array.from(container.children).filter(el =>
+            el.classList.contains('checkup-stages__card')
+        );
+
+        const leftColumn = document.createElement('div');
+        leftColumn.className = 'checkup-stages__column checkup-stages__column-left';
+
+        const rightColumn = document.createElement('div');
+        rightColumn.className = 'checkup-stages__column checkup-stages__column-right';
+
+        cards.forEach((card, index) => {
+            if ((index + 1) % 2 !== 0) {
+                leftColumn.appendChild(card);
+            } else {
+                rightColumn.appendChild(card);
+            }
+        });
+
+        container.appendChild(leftColumn);
+        container.appendChild(rightColumn);
+    }
+
+    update();
+
+    if (!checkupStagesResizeBound) {
+        window.addEventListener('resize', update);
+        checkupStagesResizeBound = true;
+    }
+}
+
+
+/***/ }),
+
+/***/ "./src/scripts/components/swiper.js":
+/*!******************************************!*\
+  !*** ./src/scripts/components/swiper.js ***!
+  \******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ReviewsSwipers: () => (/* binding */ ReviewsSwipers),
+/* harmony export */   TeamDoctorsSwipers: () => (/* binding */ TeamDoctorsSwipers)
+/* harmony export */ });
+/* harmony import */ var swiper__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! swiper */ "./node_modules/swiper/swiper.mjs");
+/* harmony import */ var swiper_modules__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! swiper/modules */ "./node_modules/swiper/modules/index.mjs");
+
+
+
+function TeamDoctorsSwipers() {
+    document.querySelectorAll('.team-doctors__swiper').forEach((el) => {
+        new swiper__WEBPACK_IMPORTED_MODULE_0__["default"](el, {
+            modules: [swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Navigation, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Pagination],
+            spaceBetween: 20,
+            slidesPerView: 1,
+            centeredSlides: true,
+
+            breakpoints: {
+                768: {
+                    slidesPerView: 3,
+                    centeredSlides: false,
+
+                },
+                1028: {
+                    slidesPerView: 5,
+                    centeredSlides: false,
+                }
+            },
+            pagination: {
+                el: ".team-doctors__swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                prevEl: ".team-doctors__swiper-button-prev",
+                nextEl: ".team-doctors__swiper-button-next"
             }
         });
     });
+}
+
+
+function ReviewsSwipers() {
+    document.querySelectorAll('.reviews__swiper').forEach((el) => {
+        const slidesCount = el.querySelectorAll('.swiper-slide').length;
+        const navWrapper = el.querySelector('.reviews__swiper-navigation');
+        if (slidesCount <= 1 && navWrapper) {
+            navWrapper.style.setProperty('display', 'none', 'important');
+        }
+
+        const isTwoPerView = el.closest('.reviews')?.classList.contains('reviews--slidesPerView-2');
+
+        const breakpoints = isTwoPerView
+            ? {
+                768: { slidesPerView: 2, centeredSlides: false },
+                1028: { slidesPerView: 2, centeredSlides: false },
+            }
+            : {
+                768: { slidesPerView: 2, centeredSlides: false },
+                1028: { slidesPerView: 3, centeredSlides: false },
+            };
+
+        new swiper__WEBPACK_IMPORTED_MODULE_0__["default"](el, {
+            modules: [swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Navigation, swiper_modules__WEBPACK_IMPORTED_MODULE_1__.Pagination],
+            spaceBetween: 20,
+            slidesPerView: 1,
+            centeredSlides: true,
+            breakpoints,
+            pagination: {
+                el: ".reviews__swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                prevEl: ".reviews__swiper-button-prev",
+                nextEl: ".reviews__swiper-button-next"
+            }
+        });
+    });
+
+
 }
 
 
@@ -43,14 +208,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   tabs: () => (/* binding */ tabs)
 /* harmony export */ });
 function tabs() {
-    // Tabs
-    document.querySelectorAll('.tabs').forEach(tabs => {
-        const controls = tabs.querySelectorAll('.tabs__control');
-        const contents = tabs.querySelectorAll('.tabs__content');
+    document.querySelectorAll('.tabs').forEach(tabsContainer => {
+        const controls = tabsContainer.querySelectorAll('.tabs__control');
+        const contents = tabsContainer.querySelectorAll('.tabs__content');
 
         controls.forEach(control => {
             control.addEventListener('click', () => {
                 const target = control.dataset.tab;
+
+                if (!target) return;
 
                 controls.forEach(c =>
                     c.classList.remove('tabs__control--active')
@@ -60,24 +226,13 @@ function tabs() {
                 );
 
                 control.classList.add('tabs__control--active');
-                tabs
-                    .querySelector(`[data-content="${target}"]`)
-                    .classList.add('tabs__content--active');
+                const targetContent = tabsContainer.querySelector(`[data-content="${target}"]`);
+                if (targetContent) {
+                    targetContent.classList.add('tabs__content--active');
+                }
             });
         });
     });
-
-    // Accordion
-    document.querySelectorAll('.accordion').forEach(accordion => {
-        accordion.querySelectorAll('.accordion__header').forEach(header => {
-            header.addEventListener('click', () => {
-                header
-                    .closest('.accordion__item')
-                    .classList.toggle('accordion__item--open');
-            });
-        });
-    });
-
 }
 
 
@@ -93,6 +248,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _styles_main_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../styles/main.scss */ "./src/styles/main.scss");
 /* harmony import */ var _components_tabs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./components/tabs */ "./src/scripts/components/tabs.js");
 /* harmony import */ var _components_accordion__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./components/accordion */ "./src/scripts/components/accordion.js");
+/* harmony import */ var _components_checkupStagesColumns__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./components/checkupStagesColumns */ "./src/scripts/components/checkupStagesColumns.js");
+/* harmony import */ var _components_swiper__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/swiper */ "./src/scripts/components/swiper.js");
+
 
 
 
@@ -100,6 +258,9 @@ __webpack_require__.r(__webpack_exports__);
 document.addEventListener("DOMContentLoaded", function () {
     (0,_components_accordion__WEBPACK_IMPORTED_MODULE_2__.accordion)();
     (0,_components_tabs__WEBPACK_IMPORTED_MODULE_1__.tabs)();
+    (0,_components_checkupStagesColumns__WEBPACK_IMPORTED_MODULE_3__.checkupStagesColumns)();
+    (0,_components_swiper__WEBPACK_IMPORTED_MODULE_4__.TeamDoctorsSwipers)();
+    (0,_components_swiper__WEBPACK_IMPORTED_MODULE_4__.ReviewsSwipers)();
 });
 
 
@@ -253,7 +414,7 @@ document.addEventListener("DOMContentLoaded", function () {
 /******/ 	// startup
 /******/ 	// Load entry module and return exports
 /******/ 	// This entry module depends on other loaded chunks and execution need to be delayed
-/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["styles"], () => (__webpack_require__("./src/scripts/index.js")))
+/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["styles","node-vendors"], () => (__webpack_require__("./src/scripts/index.js")))
 /******/ 	__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
 /******/ 	
 /******/ })()
