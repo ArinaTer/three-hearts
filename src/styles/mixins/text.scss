@@ -1,0 +1,158 @@
+@use "../utils/fonts" as *;
+@use "../utils/variables" as *;
+@use "./breakpoints" as *;
+
+// Desktop
+
+@mixin h1 {
+  @include roboto-regular;
+  line-height: 1.36;
+  font-size: 4.2rem;
+
+  @include media(768.98, "max") {
+    font-size: 3rem;
+    line-height: 1.2;
+  }
+}
+
+@mixin h2-regular {
+  @include montserrat-regular;
+  line-height: 1.2;
+  font-size: 5rem;
+
+  @include media(768.98, "max") {
+    font-size: 3rem;
+    line-height: 1.3;
+  }
+}
+
+@mixin h2-medium {
+  @include montserrat-medium;
+  line-height: 1.2;
+  font-size: 5rem;
+
+  @include media(768.98, "max") {
+    font-size: 3rem;
+    line-height: 1.3;
+  }
+}
+
+@mixin h3-regular {
+  @include montserrat-regular;
+  font-size: 4.6rem;
+  line-height: 1.19;
+
+  @include media(768.98, "max") {
+    font-size: 3rem;
+    line-height: 1.3;
+  }
+}
+
+@mixin h3-medium {
+  @include montserrat-medium;
+  font-size: 4.6rem;
+  line-height: 1.19;
+
+  @include media(768.98, "max") {
+    font-size: 3rem;
+    line-height: 1.3;
+  }
+}
+
+@mixin h4 {
+  @include montserrat-semibold;
+  font-size: 2.8rem;
+  line-height: 1.2;
+
+  @include media(768.98, "max") {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+}
+
+@mixin h4-regular {
+  @include montserrat-regular;
+  font-size: 2.8rem;
+  line-height: 1.2;
+
+  @include media(768.98, "max") {
+    font-size: 1.7rem;
+    line-height: 1.2;
+  }
+}
+
+@mixin h5-medium {
+  @include montserrat-medium;
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+
+@mixin h5-semibold {
+  @include montserrat-semibold;
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+
+@mixin h6 {
+  @include montserrat-semibold;
+  font-size: 1.5rem;
+  line-height: 1.4;
+
+  @include media(768.98, "max") {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+}
+
+@mixin paragraph-large {
+  @include montserrat-regular;
+  font-size: 2.4rem;
+  line-height: 1.3;
+
+  @include media(768.98, "max") {
+    font-size: 1.7rem;
+    line-height: 1.3;
+  }
+}
+
+@mixin paragraph-medium {
+  @include montserrat-regular;
+  font-size: 2.2rem;
+  line-height: 1.18;
+}
+
+@mixin paragraph-small {
+  @include montserrat-regular;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+@mixin paragraph-small-semibold {
+  @include montserrat-semibold;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+@mixin paragraph-default {
+  @include montserrat-regular;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+@mixin paragraph-default-medium {
+  @include montserrat-medium;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+@mixin paragraph-default-semibold {
+  @include montserrat-semibold;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+@mixin paragraph-default-bold {
+  @include montserrat-bold;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}

@@ -1,0 +1,226 @@
+@use "../utils/utils" as *;
+@use "../components/components" as *;
+
+.checkup-stages {
+  position: relative;
+  margin-bottom: 8rem;
+  padding: 8rem 0;
+
+  @include media(768.98, "max") {
+    margin-bottom: 6rem;
+    padding: 4rem 0;
+  }
+
+  // .checkup-stages__inner
+  &__inner {
+    display: flex;
+    gap: 4.2rem;
+
+    @include media(992.98, "max") {
+      flex-direction: column;
+      gap: 2.4rem;
+    }
+  }
+
+  // .checkup-stages__header
+  &__header {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    @include media(992.98, "max") {
+      height: auto;
+    }
+
+    @include media(768.98, "max") {
+      flex: 0 0 100%;
+    }
+  }
+
+  // .checkup-stages__title
+  &__title {
+  }
+
+  // .checkup-stages__content
+  &__content {
+    flex: 0 0 74rem;
+    display: flex;
+    gap: 2rem;
+
+    @include media(1280.98, "max") {
+      flex: 0 0 50%;
+    }
+
+    @include media(992.98, "max") {
+      flex-direction: column;
+    }
+
+    @include media(768.98, "max") {
+      flex: 0 0 100%;
+      gap: 1.6rem;
+    }
+  }
+
+  // .checkup-stages__column
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex: 1;
+  }
+
+  // .checkup-stages__column-right
+  &__column-right {
+    margin-top: 19rem;
+  }
+
+  // .checkup-stages__card
+  &__card {
+    background: $white;
+    border-radius: 1rem;
+
+    @include media(768.98, "max") {
+      padding: 2.3rem 1.5rem 2rem;
+    }
+  }
+
+  // .checkup-stages__card-icon
+  &__card-icon {
+    width: 100%;
+    max-width: 14rem;
+    height: 14rem;
+
+    @include media(768.98, "max") {
+      max-width: 7rem;
+      height: 7rem;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  // .checkup-stages__card-content
+  &__card-content {
+    padding: 3.5rem 2.4rem 3.2rem;
+    display: flex;
+    flex-direction: column;
+
+    @include media(768.98, "max") {
+      padding: 3.2rem 0 0;
+    }
+  }
+
+  // .checkup-stages__card-title
+  &__card-title {
+    @include h6;
+    padding-bottom: 3.2rem;
+
+    @include media(768.98, "max") {
+      padding-bottom: 1.6rem;
+    }
+  }
+
+  // .checkup-stages__card-text
+  &__card-text {
+    @include paragraph-small;
+    &-highlight {
+      @include paragraph-small-semibold;
+    }
+  }
+
+  // .checkup-stages__card-list
+  &__card-list {
+    display: flex;
+    flex-direction: column;
+    list-style-type: disc;
+    padding-left: 2rem;
+  }
+
+  // .checkup-stages__card-list-item
+  &__card-list-item {
+    @include paragraph-small;
+  }
+
+  // .checkup-stages__background
+  &__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // .checkup-stages__background--blue
+  &__background--blue {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #4285f4;
+    mix-blend-mode: color;
+  }
+
+  // .checkup-stages__background--peach
+  &__background--peach {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #dfaf75;
+    mix-blend-mode: color;
+  }
+
+  // .checkup-stages__background--violet
+  &__background--violet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ada1c2;
+    mix-blend-mode: color;
+  }
+
+  // .checkup-stages__background--violet
+  &__background--violet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ada1c2;
+    mix-blend-mode: color;
+  }
+
+  // .checkup-stages__background--coral
+  &__background--coral {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fcebeb;
+    mix-blend-mode: color;
+  }
+
+  // .checkup-stages__background--sand
+  &__background--sand {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff0df;
+    mix-blend-mode: color;
+  }
+}

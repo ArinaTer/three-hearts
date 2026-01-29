@@ -1,0 +1,122 @@
+@use "../utils/utils" as *;
+@use "../mixins/mixins" as *;
+
+.reviews {
+  margin-bottom: 6rem;
+  overflow: hidden;
+
+  @include media(768.98, "max") {
+    margin-bottom: 4rem;
+  }
+  // .reviews__inner
+  &__inner {
+  }
+
+  // .reviews__title
+  &__title {
+  }
+
+  // .reviews__content
+  &__content {
+    padding-top: 3.2rem;
+    padding-bottom: 2em;
+  }
+
+  // .reviews__swiper
+  &__swiper {
+    overflow: visible;
+  }
+
+  // .reviews__swiper-wrapper
+  &__swiper-wrapper {
+  }
+
+  // .reviews__swiper-slide
+  &__swiper-slide {
+    height: auto;
+  }
+
+  // .reviews__card
+  &__card {
+    padding: 3.2rem 2.4rem 2rem;
+    border-radius: 1rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    height: 100%;
+    height: -webkit-fill-available;
+    height: -moz-available;
+
+    @include media(768.98, "max") {
+    }
+
+    &--blue {
+      background: #f2f6fe;
+      &:after {
+        background: #f2f6fe;
+      }
+    }
+    &--peach {
+      background: #fff4e8;
+      &:after {
+        background: #fff4e8;
+      }
+    }
+    &--sand {
+      background: #fbf2ec;
+      &:after {
+        background: #fbf2ec;
+      }
+    }
+    &--rose {
+      background: #fdf0f0;
+      &:after {
+        background: #fdf0f0;
+      }
+    }
+    &--cream {
+      background: #fbf2ec;
+      &:after {
+        background: #fbf2ec;
+      }
+    }
+
+    &:after {
+      content: "";
+      position: absolute;
+      bottom: -2.3rem;
+      left: 2.3rem;
+      width: 2.3rem;
+      height: 2.3rem;
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      transform: rotate(180deg);
+    }
+  }
+
+  // .reviews__card-title
+  &__card-title {
+    @include paragraph-default-semibold;
+  }
+
+  // .reviews__card-text
+  &__card-text {
+  }
+
+  // .reviews__swiper-pagination
+  &__swiper-pagination {
+  }
+
+  // .reviews__swiper-navigation
+  &__swiper-navigation {
+    margin-top: 4rem;
+  }
+
+  // .reviews__swiper-button-prev
+  &__swiper-button-prev {
+  }
+
+  // .reviews__swiper-button-next
+  &__swiper-button-next {
+  }
+}

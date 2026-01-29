@@ -1,0 +1,106 @@
+@use "../utils/utils" as *;
+@use "../mixins/mixins" as *;
+
+.team-doctors {
+  margin-bottom: 6rem;
+  overflow: hidden;
+
+  @include media(768.98, "max") {
+    margin-bottom: 4rem;
+  }
+
+  // .team-doctors__inner
+  &__inner {
+  }
+
+  // .team-doctors__title
+  &__title {
+  }
+
+  // .team-doctors__content
+  &__content {
+    padding-top: 3.2rem;
+    padding-bottom: 2em;
+
+  }
+
+  // .team-doctors__swiper
+  &__swiper {
+    overflow: visible;
+  }
+
+  // .team-doctors__swiper-wrapper
+  &__swiper-wrapper {
+  }
+
+  // .team-doctors__swiper-slide
+  &__swiper-slide {
+  }
+
+  // .team-doctors__card
+  &__card {
+    border-radius: 1rem;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    height: 37rem;
+
+    @include media(1024.98, "max") {
+      height: 100%;
+    }
+  }
+
+  // .team-doctors__card-image
+  &__card-image {
+    width: 100%;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // .team-doctors__card-content
+  &__card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 2.3rem 2.4rem;
+    border-radius: 1rem;
+    background: #fafafa;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  // .team-doctors__card-title
+  &__card-title {
+    @include h6;
+
+    // .team-doctors__card-title-highlight
+    &-highlight {
+      @include montserrat-semibold;
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+  }
+
+  // .team-doctors__swiper-pagination
+  &__swiper-pagination {
+  }
+
+  // .team-doctors__swiper-navigation
+  &__swiper-navigation {
+  }
+
+  // .team-doctors__swiper-button-prev
+  &__swiper-button-prev {
+  }
+
+  // .team-doctors__swiper-button-next
+  &__swiper-button-next {
+  }
+}

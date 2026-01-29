@@ -1,0 +1,16 @@
+// Vendors
+@use "./vendors/swiper";
+
+// Utils
+@use "./utils/utils";
+
+// Base
+@use "./base/normalize";
+@use "./base/globals";
+
+// Blocks
+@use "./blocks/disclaimer.scss";
+
+// Pages
+@use "./pages/home.scss";
+@use "./pages/mama-standard.scss";

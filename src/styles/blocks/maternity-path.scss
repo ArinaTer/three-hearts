@@ -1,0 +1,335 @@
+@use "../utils/utils" as *;
+@use "../components/components" as *;
+
+.maternity-path {
+  margin-bottom: 8rem;
+  padding-bottom: 10rem;
+
+  @include media(768.98, "max") {
+    margin-bottom: 6rem;
+  }
+
+  // .maternity-path__inner
+  &__inner {
+  }
+
+  // .maternity-path__title
+  &__title {
+  }
+
+  // .maternity-path__content
+  &__content {
+    padding-top: 3.2rem;
+
+    @include media(768, "max") {
+      padding-top: 2.4rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 4.3rem;
+    }
+
+    @include media(576, "max") {
+      gap: 3rem;
+    }
+  }
+
+  // .maternity-path__timeline
+  &__timeline {
+    position: relative;
+    width: 100%;
+
+    @include media(768, "max") {
+      flex: 0 0 1px;
+    }
+  }
+
+  // .maternity-path__line
+  &__line {
+    width: 100%;
+    position: relative;
+    height: 1px;
+    background: #999999;
+    display: block;
+
+    @include media(768, "max") {
+      height: 100%;
+      width: 1px;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 50%;
+      background: #999999;
+
+      @include media(768, "max") {
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, 0%);
+      }
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 50%;
+      background: #999999;
+
+      @include media(768, "max") {
+        top: initial;
+        bottom: 0;
+        right: initial;
+        left: 50%;
+        transform: translate(-50%, 0%);
+      }
+    }
+  }
+
+  // .maternity-path__steps
+  &__steps {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 8.1rem;
+
+    @include media(768, "max") {
+      margin-top: 0;
+      gap: 1.6rem;
+      flex-direction: column;
+      width: 100%;
+    }
+  }
+
+  // .maternity-path__step
+  &__step {
+    position: relative;
+    background-color: $white;
+    border-radius: 1rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    aspect-ratio: 360 / 380;
+
+    @include media(768, "max") {
+      aspect-ratio: 220 / 233;
+    }
+  }
+
+  // .maternity-path__point
+  &__point {
+    height: 6.7rem;
+    position: absolute;
+    width: 1px;
+    top: -8.1rem;
+    left: 4rem;
+    background: linear-gradient(
+      to bottom,
+      transparent 0 1.3rem,
+
+      $primary-color 1.3rem 2.1rem,
+      transparent 2.1rem 2.9rem,
+
+      $primary-color 2.9rem 3.7rem,
+      transparent 3.7rem 4.5rem,
+
+      $primary-color 4.5rem 5.3rem,
+      transparent 5.3rem 6.1rem,
+
+      $primary-color 6.1rem 6.7rem
+    );
+
+    @include media(768, "max") {
+      top: 4.6rem;
+      height: 1px;
+      width: 4rem;
+      left: -4rem;
+      background: repeating-linear-gradient(
+        to right,
+        $primary-color 0 0.4rem,
+        transparent 0.4rem 0.8rem
+      );
+    }
+
+    @include media(576, "max") {
+      width: 3rem;
+      left: -2.7rem;
+    }
+
+    @include media(380, "max") {
+      top: 2.6rem;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -0.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1.5rem;
+      height: 1.5rem;
+      background-color: $primary-color;
+      border-radius: 50%;
+
+      @include media(768, "max") {
+        left: -1.1rem;
+        top: 50%;
+        transform: translate(0%, -50%);
+      }
+    }
+  }
+
+  // .maternity-path__point--1
+  &__point--1 {
+  }
+
+  // .maternity-path__point--2
+  &__point--2 {
+  }
+
+  // .maternity-path__point--3
+  &__point--3 {
+  }
+
+  // .maternity-path__point--4
+  &__point--4 {
+  }
+
+  // .maternity-path__number
+  &__number {
+    font-size: 7.4rem;
+    line-height: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+
+    @include media(1400, "max") {
+      font-size: clamp(
+        3.6rem,
+        calc(3.6rem + (7.4 - 3.6) * ((100vw - 375px) / (1920 - 375))),
+        7.4rem
+      );
+    }
+
+    @include media(768, "max") {
+      font-size: clamp(5.6rem, 19vw, 15.6rem);
+    }
+
+    @include media(370, "max") {
+      font-size: 5.2rem;
+    }
+  }
+
+  // .maternity-path__image
+  &__image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mask-image: url("../assets/svg/maternity-path-mask.svg");
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
+    }
+  }
+
+  // .maternity-path__card
+  &__card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    height: 18.4rem;
+    z-index: 3;
+    padding: 0 2.4rem 3.2rem;
+
+    @include media(1024, "max") {
+      padding: 0 1.4rem 1.8rem;
+      height: 13rem;
+    }
+
+    @include media(992, "max") {
+      height: 11rem;
+    }
+
+    @include media(768, "max") {
+      height: 100%;
+      padding: 0 2.4rem 3.2rem;
+      gap: 3.8rem;
+      justify-content: flex-end;
+    }
+
+    @include media(576, "max") {
+      padding: 0 1.6rem 2.4rem;
+    }
+  }
+
+  // .maternity-path__card-title
+  &__card-title {
+    @include montserrat-semibold;
+    font-size: 3.2rem;
+    line-height: 1.25;
+    height: 8rem;
+    display: flex;
+    align-items: flex-end;
+
+    @include media(1300, "max") {
+      font-size: clamp(
+        2.2rem,
+        calc(2.2rem + (3.2 - 2.2) * ((100vw - 375px) / (1920 - 375))),
+        3.2rem
+      );
+    }
+
+    @include media(1024, "max") {
+      font-size: 1.8rem;
+      height: 4rem;
+    }
+
+    @include media(992, "max") {
+      font-size: 1.6rem;
+    }
+
+    @include media(768, "max") {
+      font-size: 2.4rem;
+    }
+  }
+
+  // .maternity-path__card-list
+  &__card-list {
+  }
+
+  // .maternity-path__card-item
+  &__card-item {
+    @include paragraph-small;
+
+    @include media(992, "max") {
+      font-size: 1rem;
+    }
+
+    @include media(768, "max") {
+      @include paragraph-small;
+    }
+  }
+}

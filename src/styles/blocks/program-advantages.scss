@@ -1,0 +1,142 @@
+@use "../utils/utils" as *;
+@use "../mixins/mixins" as *;
+
+.program-advantages {
+  margin-bottom: 8rem;
+
+  @include media(768.98, "max") {
+    margin-bottom: 6rem;
+  }
+
+  // .program-advantages__inner
+  &__inner {
+    display: flex;
+    gap: 4.2rem;
+
+    @include media(992.98, "max") {
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+  }
+
+  // .program-advantages__header
+  &__header {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+
+    @include media(992.98, "max") {
+      height: auto;
+    }
+
+    @include media(768.98, "max") {
+      flex: 0 0 100%;
+    }
+  }
+
+  // .program-advantages__title
+  &__title {
+    @include h3-regular;
+
+    // .program-advantages__title-highlight
+    &-highlight {
+      @include h3-medium;
+    }
+  }
+
+  // .program-advantages__subtitle
+  &__subtitle {
+    display: block;
+    margin-top: 2.4rem;
+
+    @include media(768.98, "max") {
+      margin-top: 1.6rem;
+    }
+  }
+
+  // .program-advantages__content
+  &__content {
+    flex: 0 0 74rem;
+
+    @include media(1280.98, "max") {
+      flex: 0 0 50%;
+    }
+
+    @include media(768.98, "max") {
+      flex: 0 0 100%;
+    }
+  }
+
+  // .program-advantages__right-title
+  &__right-title {
+    @include h4;
+    margin-bottom: 3.2rem;
+
+    @include media(768.98, "max") {
+      margin-top: 2.4rem;
+    }
+  }
+
+  // .program-advantages__item
+  &__item {
+    display: flex;
+    gap: 4.2rem;
+    align-items: flex-start;
+    padding: 2rem 0;
+    border-bottom: 1px solid #e5e5e5;
+
+    @include media(768.98, "max") {
+      flex-direction: column;
+      gap: 2.4rem;
+      padding: 1.6rem 0;
+    }
+
+    &:first-of-type {
+      padding-top: 0;
+    }
+
+    &:last-of-type {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+  }
+
+  // .program-advantages__item-number
+  &__item-number {
+    display: block;
+    font-size: 4rem;
+    line-height: 1.1;
+    color: $primary-color;
+  }
+
+  // .program-advantages__item-content
+  &__item-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    height: 100%;
+    height: -webkit-fill-available;
+    height: -moz-available;
+    justify-content: center;
+  }
+
+  // .program-advantages__item-title
+  &__item-title {
+    @include h6;
+  }
+
+  // .program-advantages__item-description
+  &__item-description {
+  }
+
+  // .program-advantages__note
+  &__note {
+    display: block;
+    margin-top: 3.2rem;
+    @include h6;
+
+    @include media(768.98, "max") {
+      margin-top: 2.4rem;
+    }
+  }
+}

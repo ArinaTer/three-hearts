@@ -1,0 +1,103 @@
+@use "../utils/utils" as *;
+@use "../mixins/mixins" as *;
+
+.faq {
+  margin-bottom: 8rem;
+
+  @include media(768.98, "max") {
+    margin-bottom: 6rem;
+  }
+
+  // .faq__inner
+  &__inner {
+    display: flex;
+    gap: 4.2rem;
+
+    @include media(992.98, "max") {
+      flex-direction: column;
+      gap: 2.4rem;
+    }
+  }
+
+  // .faq__header
+  &__header {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    @include media(768.98, "max") {
+      flex: 0 0 100%;
+    }
+  }
+
+  // .faq__title
+  &__title {
+  }
+
+  // .faq__content
+  &__content {
+    flex: 0 0 74rem;
+
+    @include media(1280.98, "max") {
+      flex: 0 0 50%;
+    }
+    @include media(768.98, "max") {
+      flex: 0 0 100%;
+    }
+  }
+
+  // .faq__accordion
+  &__accordion {
+    display: flex;
+    flex-direction: column;
+  }
+
+  // .faq__accordion-item
+  &__accordion-item {
+    &:first-child {
+      .faq__accordion-header {
+        border-top: 1px solid #e5e5e5;
+      }
+    }
+  }
+
+  // .faq__accordion-header
+  &__accordion-header {
+    border-bottom: 1px solid #e5e5e5;
+
+    padding: 3.2rem 0;
+
+    @include media(992.98, "max") {
+      padding: 2rem 0;
+    }
+  }
+
+  // .faq__accordion-header-title
+  &__accordion-header-title {
+    @include paragraph-medium;
+  }
+
+  // .faq__accordion-header-icon
+  &__accordion-header-icon {
+  }
+
+  // .faq__accordion-content
+  &__accordion-content {
+    padding: 0;
+    border-bottom: 1px solid transparent;
+
+    ._active & {
+      padding: 0;
+    }
+  }
+
+  // .faq__accordion-content-inner
+  &__accordion-content-inner {
+    padding: 2rem 0;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  // .faq__accordion-content-text
+  &__accordion-content-text {
+    @include paragraph-small;
+  }
+}

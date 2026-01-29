@@ -1,0 +1,422 @@
+@use "../utils/utils" as *;
+@use "../mixins/mixins" as *;
+
+.checkup-includes {
+  margin-bottom: 8rem;
+
+  @include media(768.98, "max") {
+    margin-bottom: 6rem;
+  }
+
+  &.checkup-includes-tabs {
+    .container {
+      @include media(992.98, "max") {
+        padding: 0;
+      }
+    }
+  }
+
+  // .checkup-includes__inner
+  &__inner {
+    display: flex;
+    gap: 4.2rem;
+    align-items: flex-start;
+    position: relative;
+
+    @include media(992.98, "max") {
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .checkup-includes-tabs & {
+      @include media(992.98, "max") {
+        gap: 3.2rem;
+      }
+    }
+  }
+
+  // .checkup-includes__header
+  &__header {
+    flex: 1 1 auto;
+
+    @include media(992.98, "max") {
+      flex: 0 0 100%;
+      position: relative;
+    }
+
+    .checkup-includes-tabs & {
+      @include media(992.98, "max") {
+        padding: 0 2.4rem;
+      }
+    }
+  }
+
+  // .checkup-includes__title
+  &__title {
+  }
+
+  // .checkup-includes__subtitle
+  &__subtitle {
+  }
+
+  // .checkup-includes__content
+  &__content {
+    flex: 0 0 74rem;
+
+    @include media(1280.98, "max") {
+      flex: 0 0 50%;
+    }
+
+    @include media(992.98, "max") {
+      width: 100%;
+      flex: 0 0 100%;
+    }
+  }
+
+  // .checkup-includes__content-description
+  &__content-description {
+    @include h4-regular;
+    display: block;
+    margin-bottom: 4rem;
+
+    @include media(768.98, "max") {
+      margin-bottom: 2.4rem;
+    }
+  }
+
+  // .checkup-includes__tabs
+  &__tabs {
+  }
+
+  // .checkup-includes__tabs-header
+  &__tabs-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem;
+    background: $cards-bg;
+    padding: 3.2rem 2.4rem;
+    border: 1px solid rgba(229, 229, 229, 1);
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+
+    @include media(992.98, "max") {
+      border: none;
+      background: transparent;
+      justify-content: flex-start;
+      border-radius: 0;
+      margin-bottom: 2.4rem;
+    }
+
+    .checkup-includes-tabs & {
+      @include media(992.98, "max") {
+        padding: 0 2.4rem;
+      }
+    }
+
+    &--mobile {
+      display: none;
+    }
+
+    @include media(992.98, "max") {
+      &--mobile {
+        display: flex;
+      }
+    }
+
+    &--desktop {
+      display: flex;
+    }
+
+    @include media(992.98, "max") {
+      &--desktop {
+        display: none;
+      }
+    }
+  }
+
+  // .checkup-includes__tabs-header-title
+  &__tabs-header-title {
+    @include paragraph-small;
+
+    @include media(992.98, "max") {
+      display: none;
+    }
+  }
+
+  // .checkup-includes__tabs-controls
+  &__tabs-controls {
+    gap: 1.2rem;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+
+    @include media(992.98, "max") {
+      gap: 0.8rem;
+      display: flex;
+      grid-auto-flow: initial;
+      grid-auto-columns: initial;
+    }
+  }
+
+  // .checkup-includes__tabs-control
+  &__tabs-control {
+    white-space: nowrap;
+    text-align: center;
+    @include paragraph-small;
+    text-transform: uppercase;
+    pointer-events: none;
+
+    @include media(992.98, "max") {
+      pointer-events: auto;
+      @include montserrat-semibold;
+      font-size: 1.6rem;
+      line-height: 1.1;
+      text-transform: none;
+    }
+  }
+
+  // .checkup-includes__tabs-content
+  &__tabs-content {
+  }
+
+  // .checkup-includes__accordion
+  &__accordion {
+    gap: 2rem;
+
+    @include media(992.98, "max") {
+      gap: 1.5rem;
+    }
+  }
+
+  // .checkup-includes__accordion-item
+  &__accordion-item {
+    background: $cards-bg;
+    border: 1px solid rgba(229, 229, 229, 1);
+    border-radius: 1rem;
+  }
+
+  // .checkup-includes__accordion-header
+  &__accordion-header {
+    padding: 3.2rem 2.4rem;
+
+    @include media(992.98, "max") {
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  // .checkup-includes__accordion-header-title
+  &__accordion-header-title {
+    @include paragraph-medium;
+    text-transform: uppercase;
+
+    @include media(768.98, "max") {
+      @include montserrat-regular;
+      font-size: 1.7rem;
+    }
+  }
+
+  // .checkup-includes__accordion-header-icon
+  &__accordion-header-icon {
+  }
+
+  // .checkup-includes__accordion-content
+  &__accordion-content {
+    padding-top: 0;
+
+    ._active & {
+      padding-top: 0;
+    }
+  }
+
+  // .checkup-includes__accordion-content-inner
+  &__accordion-content-inner {
+    padding: 0 2.4rem 3.2rem;
+
+    @include media(992.98, "max") {
+      padding: 0 1.5rem 2rem;
+    }
+  }
+
+  // .checkup-includes__table
+  &__table {
+    display: grid;
+    grid-template-columns: 1fr 12.6rem 12.6rem;
+    gap: 1.2rem;
+    padding-bottom: 2rem;
+
+    @include media(992.98, "max") {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    &:nth-child(2) {
+      @include media(992.98, "max") {
+        padding-top: 2.4rem;
+        border-top: 1px solid #e5e5e5;
+      }
+    }
+
+    &:last-of-type {
+      padding-bottom: 0;
+    }
+
+    &--header {
+      padding-bottom: 1.4rem;
+      margin-bottom: 2.4rem;
+      border-bottom: 1px solid #e5e5e5;
+
+      @include media(992.98, "max") {
+        display: none;
+      }
+
+      .checkup-includes__table-cell {
+        @include paragraph-small;
+
+        &:nth-child(2),
+        &:nth-child(3) {
+          text-transform: uppercase;
+        }
+      }
+    }
+  }
+
+  // .checkup-includes__table-cell
+  &__table-cell {
+    @include h5-medium;
+
+    @include media(768.98, "max") {
+      @include paragraph-small;
+    }
+
+    &:nth-child(2),
+    &:nth-child(3) {
+      text-align: center;
+    }
+
+    [data-content="standard"] &--extended {
+      @include media(992.98, "max") {
+        display: none;
+      }
+    }
+
+    [data-content="extended"] &--standard {
+      @include media(992.98, "max") {
+        display: none;
+      }
+    }
+  }
+
+  // .checkup-includes__items
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  // .checkup-includes__item
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3.5rem;
+
+    &:first-of-type {
+      border-top: 1px solid #e5e5e5;
+      padding-top: 2.4rem;
+    }
+  }
+
+  // .checkup-includes__item-cell
+  &__item-cell {
+    @include h5-medium;
+
+    @include media(768.98, "max") {
+      @include paragraph-small;
+    }
+  }
+
+  // .checkup-includes__summary
+  &__summary {
+    background: $cards-bg;
+    border: 1px solid rgba(229, 229, 229, 1);
+    border-radius: 1rem;
+    padding: 3.2rem 2.4rem;
+    margin-top: 2rem;
+
+    @include media(992.98, "max") {
+      padding: 2rem 1.5rem;
+      margin-top: 1.5rem;
+    }
+  }
+
+  // .checkup-includes__summary-row
+  &__summary-row {
+    display: grid;
+    grid-template-columns: 1fr 12.6rem 12.6rem;
+    gap: 1.2rem;
+
+    @include media(992.98, "max") {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  }
+
+  // .checkup-includes__summary-inner
+  &__summary-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.2rem;
+
+    .checkup-includes__summary-prices {
+      flex-direction: row;
+      gap: 2.4rem;
+
+      @include media(576.98, "max") {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+    }
+  }
+
+  // .checkup-includes__summary-title
+  &__summary-title {
+    @include h5-medium;
+  }
+
+  // .checkup-includes__summary-prices
+  &__summary-prices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+
+    [data-content="standard"] &--extended {
+      @include media(992.98, "max") {
+        display: none;
+      }
+    }
+
+    [data-content="extended"] &--standard {
+      @include media(992.98, "max") {
+        display: none;
+      }
+    }
+  }
+
+  // .checkup-includes__summary-price
+  &__summary-price {
+    @include h5-medium;
+    color: $primary-color;
+    text-align: center;
+
+    &--old {
+      opacity: 0.5;
+    }
+  }
+}

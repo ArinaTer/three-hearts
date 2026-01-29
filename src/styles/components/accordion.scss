@@ -1,0 +1,61 @@
+@use "../utils/utils" as *;
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+
+  // .accordion__item
+  &__item {
+    height: auto;
+    transition: all 0.5s linear;
+  }
+
+  // .accordion__header
+  &__header {
+    width: 100%;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.6rem;
+  }
+
+  // .accordion__header-title
+  &__header-title {
+  }
+
+  // .accordion__header-icon
+  &__header-icon {
+    width: 1.9rem;
+    height: auto;
+    transform: rotate(0deg);
+    transition: transform 0.5s ease-in-out;
+
+    ._active & {
+      transform: rotate(180deg);
+    }
+  }
+
+  // .accordion__content
+  &__content {
+    padding-top: 0;
+    max-height: 0;
+    overflow: hidden;
+
+    transition:
+      max-height 0.5s ease-in-out,
+      padding-top 0.5s ease-in-out;
+
+    ._active & {
+      padding-top: 2rem;
+      max-height: 2600px;
+      visibility: visible;
+    }
+  }
+
+  // .accordion__content-text
+  &__content-text {
+    @include paragraph-small;
+  }
+}

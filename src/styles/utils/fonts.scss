@@ -1,0 +1,81 @@
+@use "../mixins/font-face" as *;
+
+
+// Montserrat
+@include font-face(
+  "Montserrat",
+  "../assets/fonts/Montserrat/Montserrat-Light",
+  300
+);
+@include font-face(
+  "Montserrat",
+  "../assets/fonts/Montserrat/Montserrat-Regular",
+  400
+);
+@include font-face(
+  "Montserrat",
+  "../assets/fonts/Montserrat/Montserrat-Medium",
+  500
+);
+@include font-face(
+  "Montserrat",
+  "../assets/fonts/Montserrat/Montserrat-SemiBold",
+  600
+);
+@include font-face(
+  "Montserrat",
+  "../assets/fonts/Montserrat/Montserrat-Bold",
+  700
+);
+@include font-face(
+  "Montserrat",
+  "../assets/fonts/Montserrat/Montserrat-Italic",
+  400,
+  italic
+);
+
+// Roboto
+@include font-face(
+  "Roboto",
+  "../assets/fonts/Roboto/Roboto-Regular",
+  400
+);
+
+
+// Montserrat
+@mixin montserrat-light {
+  font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
+}
+
+@mixin montserrat-regular {
+  font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+}
+
+@mixin montserrat-medium {
+  font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+}
+
+@mixin montserrat-semibold {
+  font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 600;
+}
+
+@mixin montserrat-bold {
+  font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+}
+
+@mixin montserrat-italic {
+  font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+// Roboto
+@mixin roboto-regular {
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+}

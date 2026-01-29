@@ -1,0 +1,134 @@
+@use "../utils/utils" as *;
+@use "../mixins/mixins" as *;
+
+.pricing-cta {
+  margin-bottom: 8rem;
+
+  @include media(768.98, "max") {
+    margin-bottom: 6rem;
+  }
+
+  // .pricing-cta__inner
+  &__inner {
+    display: flex;
+    gap: 2rem;
+
+    @include media(768.98, "max") {
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+  }
+
+  // .pricing-cta__card
+  &__card {
+    border-radius: 1rem;
+    padding: 5rem;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    @include media(768.98, "max") {
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  // .pricing-cta__content
+  &__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  // .pricing-cta__card-title
+  &__card-title {
+    @include h6;
+
+    @include media(768.98, "max") {
+      br {
+        display: none;
+      }
+    }
+  }
+
+  // .pricing-cta__price
+  &__price {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    padding: 1.6rem 0 0;
+
+    @include media(768.98, "max") {
+      gap: 0.8rem;
+    }
+
+    @include media(576.98, "max") {
+      flex-direction: column;
+    }
+  }
+
+  // .pricing-cta__price-new
+  &__price-new {
+    display: block;
+    @include h6;
+    color: $primary-color;
+  }
+
+  // .pricing-cta__price-old
+  &__price-old {
+    display: block;
+    @include h6;
+    color: $primary-color;
+    opacity: 0.5;
+  }
+
+  // .pricing-cta__card-text
+  &__card-text {
+    @include paragraph-small;
+    padding-top: 1.6rem;
+  }
+
+  // .pricing-cta__buttons
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    margin-top: 2.4rem;
+
+    @include media(768.98, "max") {
+      width: 100%;
+      flex-direction: column;
+    }
+  }
+
+  // .pricing-cta__background
+  &__background {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+
+    &--desktop {
+      display: block;
+
+      @include media(768.98, "max") {
+        display: none;
+      }
+    }
+
+    &--mob {
+      display: none;
+
+      @include media(768.98, "max") {
+        display: block;
+      }
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}

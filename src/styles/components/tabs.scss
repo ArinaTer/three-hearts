@@ -1,0 +1,78 @@
+@use "../utils/utils" as *;
+
+.tabs {
+  // .tabs__header
+  &__header {
+    @include media(992.98, "max") {
+      padding: 0 2.4rem;
+      overflow-x: auto;
+      // scrollbar-width: none;
+      // -ms-overflow-style: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  // .tabs__controls
+  &__controls {
+    display: flex;
+    align-items: center;
+
+    @include media(992.98, "max") {
+      gap: 0.8rem;
+    }
+  }
+
+  // .tabs__control
+  &__control {
+    background: transparent;
+    cursor: pointer;
+
+    @include media(992.98, "max") {
+      background: #f8f8f8;
+      border: 1px solid #e5e5e5;
+      padding: 1.5rem 2.4rem;
+      border-radius: 5rem;
+      @include montserrat-semibold;
+      font-size: 1.6rem;
+      line-height: 1.1;
+      color: #7d7d7d;
+      white-space: nowrap;
+    }
+
+    @include media(768.98, "max") {
+      background: #f8f8f8;
+      border: 1px solid #e5e5e5;
+      padding: 1.5rem 2.4rem;
+      border-radius: 5rem;
+      @include montserrat-semibold;
+      font-size: 1.6rem;
+      line-height: 1.1;
+      color: #7d7d7d;
+    }
+
+    &--active {
+
+      @include media(992.98, "max") {
+        background: $primary-color;
+        color: $white;
+        border: 1px solid $primary-color;
+      }
+    }
+  }
+
+  // .tabs__content
+  &__content {
+    display: none;
+
+    @include media(992.98, "max") {
+      padding: 0 2.4rem;
+    }
+
+    &--active {
+      display: block;
+    }
+  }
+}

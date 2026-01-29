@@ -1,0 +1,94 @@
+@use "../utils/utils" as *;
+
+body {
+  @include paragraph-default;
+  color: $text-color;
+  overflow-x: hidden;
+  position: relative;
+  background: $white;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 1580px;
+  width: 100%;
+  position: relative;
+  padding: 0 4rem;
+
+  @include media(1440.98, "max") {
+    max-width: 100%;
+  }
+
+  @include media(992.98, "max") {
+    padding: 0 2.4rem;
+  }
+
+  @include media(576.98, "max") {
+  }
+}
+
+.strikethrough {
+  text-decoration: line-through;
+}
+
+.main-title {
+  @include h3-regular;
+
+  // .main-title-highlight
+  &-highlight {
+    @include h3-medium;
+  }
+
+  br {
+    @include media(768.98, "max") {
+      display: none;
+    }
+  }
+}
+
+.main-subtitle {
+  @include paragraph-default-medium;
+  display: block;
+  margin-top: 1.6rem;
+
+  br {
+    @include media(768.98, "max") {
+      display: none;
+    }
+  }
+}
+
+.main-description {
+  @include paragraph-default;
+  margin-top: 2.4rem;
+
+  br {
+    @include media(768.98, "max") {
+      display: none;
+    }
+  }
+}
+
+.text-white {
+  color: $white;
+}
+
+.d-none {
+  display: none;
+}
+
+.d-none-mob {
+  @include media(768.98, "max") {
+    display: none;
+  }
+}
+
+.header-fixed {
+  position: sticky;
+  top: 0;
+  left: 0;
+
+  @include media(992.98, "max") {
+    position: relative;
+  }
+}

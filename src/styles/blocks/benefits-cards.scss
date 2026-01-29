@@ -1,0 +1,136 @@
+@use "../utils/utils" as *;
+@use "../mixins/mixins" as *;
+
+.benefits-cards {
+  margin-bottom: 8rem;
+
+  @include media(768.98, "max") {
+    margin-bottom: 6rem;
+  }
+
+  // .benefits-cards__inner
+  &__inner {
+    margin-top: 3.2rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+
+    @include media(768.98, "max") {
+      grid-template-columns: repeat(1, 1fr);
+      margin-top: 2.4rem;
+      gap: 1.6rem;
+    }
+
+    // .benefits-cards__inner--five
+    &--five {
+      grid-template-columns: repeat(5, 1fr);
+
+      @include media(1280.98, "max") {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include media(768.98, "max") {
+        grid-template-columns: repeat(1, 1fr);
+      }
+    }
+  }
+
+  // .benefits-cards__description
+  &__description {
+    max-width: 60.6rem;
+    width: 100%;
+
+    @include media(768.98, "max") {
+      max-width: 100%;
+    }
+  }
+
+  // .benefits-cards__card
+  &__card {
+    padding: 3.2rem 2.4rem;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 24.8rem;
+
+    .benefits-cards__inner--five & {
+      min-height: 35.9rem;
+
+      @include media(768.98, "max") {
+        min-height: 22.6rem;
+      }
+    }
+
+    @include media(768.98, "max") {
+      padding: 2rem 1.5rem;
+      min-height: 22.6rem;
+    }
+
+    // .benefits-cards__card--pink
+    &--pink {
+      background: #ffe5e5;
+    }
+
+    // .benefits-cards__card--peach
+    &--peach {
+      background: #fff4e4;
+    }
+
+    // .benefits-cards__card--blue
+    &--blue {
+      background: #eaf4ff;
+    }
+
+    // .benefits-cards__card--lavender
+    &--lavender {
+      background: #e8e8ff;
+    }
+
+    // .benefits-cards__card--coral
+    &--coral {
+      background: #ffede5;
+    }
+
+    // .benefits-cards__card--violet
+    &--violet {
+      background: #e9e4ff;
+    }
+
+    // .benefits-cards__card--rose
+    &--rose {
+      background: #ffe8f9;
+    }
+  }
+
+  // .benefits-cards__card-title
+  &__card-title {
+    @include h6;
+    margin-bottom: 1.2rem;
+
+    @include media(768.98, "max") {
+      margin-bottom: 1.6rem;
+    }
+  }
+
+  // .benefits-cards__card-text
+  &__card-text {
+    margin-bottom: 1rem;
+
+    &-highlight {
+      @include paragraph-default-semibold;
+    }
+  }
+
+  // .benefits-cards__card-number
+  &__card-number {
+    font-size: 10rem;
+    line-height: 1;
+    text-align: right;
+    color: $white;
+    margin-top: auto;
+
+    @include media(768.98, "max") {
+      font-size: 6rem;
+    }
+  }
+}

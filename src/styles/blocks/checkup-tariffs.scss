@@ -1,0 +1,241 @@
+@use "../utils/utils" as *;
+@use "../components/components" as *;
+
+.checkup-tariffs {
+  margin-bottom: 8rem;
+
+  @include media(768.98, "max") {
+    margin-bottom: 6rem;
+  }
+
+  .container {
+    @include media(992.98, "max") {
+      padding: 0;
+    }
+  }
+
+  // .checkup-tariffs__inner
+  &__inner {
+    display: flex;
+    gap: 4.2rem;
+
+    @include media(992.98, "max") {
+      flex-direction: column;
+      gap: 2.4rem;
+    }
+  }
+
+  // .checkup-tariffs__header
+  &__header {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    @include media(992.98, "max") {
+      flex: 0 0 100%;
+      padding: 0 2.4rem;
+    }
+  }
+
+  // .checkup-tariffs__title
+  &__title {
+  }
+
+  // .checkup-tariffs__content
+  &__content {
+    flex: 0 0 74rem;
+
+    @include media(1280.98, "max") {
+      flex: 0 0 50%;
+    }
+
+    @include media(992.98, "max") {
+      flex: 0 0 100%;
+    }
+  }
+
+  // .checkup-tariffs__tabs
+  &__tabs {
+  }
+
+  // .checkup-tariffs__tabs-header
+  &__tabs-header {
+    display: flex;
+    position: relative;
+    z-index: 2;
+
+    @include media(992.98, "max") {
+      padding: 0 2.4rem;
+    }
+  }
+
+  // .checkup-tariffs__tabs-controls
+  &__tabs-controls {
+  }
+
+  // .checkup-tariffs__tabs-control
+  &__tabs-control {
+    @include media(992.98, "min") {
+      position: relative;
+      background: transparent;
+      border: 1px solid #f3f3f3;
+      border-bottom: none;
+      border-radius: 1rem 1rem 0 0;
+      @include h6;
+      color: rgba(125, 125, 125, 1);
+      padding: 1.4rem;
+      z-index: 1;
+    }
+
+    &.tabs__control--active {
+      @include media(992.98, "min") {
+        border: 1px solid #e5e5e5;
+        border-bottom: none;
+        color: $primary-color;
+        background: #f8f8f8;
+        opacity: 1;
+        z-index: 3;
+      }
+    }
+
+    &:nth-of-type(2) {
+      @include media(992.98, "min") {
+        margin-left: -1px;
+      }
+    }
+  }
+
+  // .checkup-tariffs__tabs-content
+  &__tabs-content {
+    margin-top: -0.1rem;
+    background: #f8f8f8;
+    border-radius: 0 1rem 1rem 0;
+    border: 1px solid #e5e5e5;
+    position: relative;
+    z-index: 1;
+    padding: 2.3rem 2.4rem 3.2rem;
+
+    @include media(992.98, "max") {
+      margin: 1.6rem 2.4rem 0;
+      border-radius: 1rem;
+    }
+
+    @include media(768.98, "max") {
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  // .checkup-tariffs__list
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    padding-bottom: 7.2rem;
+
+    @include media(768.98, "max") {
+      padding-bottom: 3.2rem;
+    }
+  }
+
+  // .checkup-tariffs__list-item
+  &__list-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  // .checkup-tariffs__list-item-number
+  &__list-item-number {
+    font-size: 2.8rem;
+    line-height: 1;
+    color: #c6c6c6;
+  }
+
+  // .checkup-tariffs__list-item-text
+  &__list-item-text {
+    @include paragraph-small;
+  }
+
+  // .checkup-tariffs__summary
+  &__summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2.4rem;
+
+    @include media(992.98, "max") {
+      flex-direction: column;
+    }
+  }
+
+  // .checkup-tariffs__summary-item
+  &__summary-item {
+    @include media(992.98, "max") {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  // .checkup-tariffs__summary-item-title
+  &__summary-item-title {
+    display: block;
+    @include paragraph-small;
+    margin-bottom: 0.8rem;
+
+    @include media(768.98, "max") {
+      margin-bottom: 0.6rem;
+    }
+  }
+
+  // .checkup-tariffs__summary-item-price
+  &__summary-item-price {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+
+    @include media(768.98, "max") {
+      flex-direction: column;
+      gap: 0.8rem;
+      align-items: flex-start;
+    }
+  }
+
+  // .checkup-tariffs__summary-item-price-new
+  &__summary-item-price-new {
+    @include h5-semibold;
+    color: $primary-color;
+  }
+
+  // .checkup-tariffs__summary-item-price-old
+  &__summary-item-price-old {
+    @include h5-semibold;
+    color: $primary-color;
+    opacity: 0.7;
+  }
+
+  // .checkup-tariffs__summary-button
+  &__summary-button {
+    @include media(768.98, "max") {
+      width: 100%;
+    }
+    .button {
+      @include media(768.98, "max") {
+        width: 100%;
+      }
+    }
+  }
+
+  // .checkup-tariffs__background
+  &__background {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    max-width: 30.9rem;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+
+    @include media(992.98, "max") {
+      display: none;
+    }
+  }
+}
